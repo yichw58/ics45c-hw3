@@ -223,6 +223,11 @@ int String::indexOf(char c) const
 
 const char *String::strstr(const char *haystack, const char *needle)
 {
+    if (needle[0] == '\0')
+    {
+        return haystack;
+    }
+
     int len = strlen(needle);
 
     for (const char *p = haystack; (p = strchr(p, needle[0])); ++p)
