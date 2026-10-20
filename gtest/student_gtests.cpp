@@ -20,7 +20,23 @@ TEST(StringFunction, strcpy) {
 }
 
 TEST(StringFunction, strncpy) {
-    EXPECT_TRUE(false);
+    char result[10];
+
+    EXPECT_EQ(String::strncpy(result, "Hello", 5), result);
+    EXPECT_STREQ(result, "Hello");
+
+    EXPECT_EQ(String::strncpy(result, "Hello", 3), result);
+    EXPECT_STREQ(result, "Hel");
+
+    EXPECT_EQ(String::strncpy(result, "Cat", 8), result);
+    EXPECT_STREQ(result, "Cat");
+
+    EXPECT_EQ(String::strncpy(result, "Apple", 0), result);
+    EXPECT_STREQ(result, "");
+
+    EXPECT_EQ(String::strncpy(result, "", 5), result);
+    EXPECT_STREQ(result, "");
+
 }
 
 TEST(StringFunction, strcat) {
